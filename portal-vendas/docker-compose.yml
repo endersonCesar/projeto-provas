@@ -1,0 +1,18 @@
+services:
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: vendas-frontend
+    ports:
+      - "80:80"
+    environment:
+
+      - REACT_APP_API_URL=http://host.docker.internal:3033/
+
+    restart: unless-stopped
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
